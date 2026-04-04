@@ -38,7 +38,7 @@ development:
   # domain sockets, so uncomment these lines.
   #host: localhost
 
-  # The TCP port the server listens on. Defaults to 5432.
+  # The TCP port theActiveRecord::ConnectionNotEstablished: connection to server on socket "/var/run/postgresql/.s.PGSQL.5432" failed: No such file or directory (ActiveRecord::ConnectionNotEstablished) server listens on. Defaults to 5432.
   # If your server runs on a different port number, change accordingly.
   #port: 5432
 
@@ -87,9 +87,7 @@ test:
 production:
   primary: &primary_production
     <<: *default
-    database: black17_production
-    username: black17
-    password: <%= ENV["BLACK17_DATABASE_PASSWORD"] %>
+    url: <%= ENV["DATABASE_URL"] %>
   cache:
     <<: *primary_production
     database: black17_production_cache
