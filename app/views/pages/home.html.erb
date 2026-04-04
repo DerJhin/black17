@@ -1,0 +1,98 @@
+<div class="min-h-screen bg-slate-950 text-white">
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(circle_at_top_left,_rgba(99,102,241,0.18),_transparent_30%),radial-gradient(circle_at_bottom_right,_rgba(14,165,233,0.14),_transparent_30%)]"></div>
+
+  <header class="border-b border-white/10 bg-white/5 backdrop-blur-xl">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+      <%= link_to root_path, class: "flex items-center text-white no-underline" do %>
+        <%= image_tag "logo.png",
+                      alt: "logo",
+                      style: "max-width: 10%;",
+                      loading: "eager" %>
+      <% end %>
+
+      <nav class="flex items-center gap-3">
+        <% if user_signed_in? %>
+          <span class="hidden text-sm text-white/60 md:block">
+            <%= current_user.email %>
+          </span>
+
+          <%= link_to "Songs", songs_path,
+                      class: "rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white/90 transition hover:border-white/30 hover:bg-white/5 hover:text-white" %>
+
+          <%= link_to "Sign out", destroy_user_session_path,
+                      data: { turbo_method: :delete },
+                      class: "rounded-full bg-white px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-slate-200" %>
+        <% else %>
+          <%= link_to "Sign in", new_user_session_path,
+                      class: "rounded-full border border-white/15 px-4 py-2 text-sm font-medium text-white/90 transition hover:border-white/30 hover:bg-white/5 hover:text-white" %>
+
+          <%#<%= link_to "Sign up", new_user_registration_path,
+                      class: "rounded-full bg-white px-5 py-2 text-sm font-semibold text-slate-950 transition hover:bg-slate-200" %>
+        <% end %>
+      </nav>
+    </div>
+  </header>
+
+  <main class="mx-auto grid max-w-7xl gap-12 px-6 py-20 lg:grid-cols-2 lg:items-center lg:px-8 lg:py-28">
+    <section>
+      <div class="mb-6 inline-flex items-center rounded-full border border-cyan-400/20 bg-cyan-400/10 px-4 py-2 text-sm text-cyan-200">
+        Let it Ride
+      </div>
+
+      <h1 class="max-w-3xl text-5xl font-semibold tracking-tight text-white sm:text-6xl">
+        A Personal Music app.
+        And you are not Invited.
+        <br>
+        Sorry
+      </h1>
+
+      <div class="mt-10 flex flex-wrap gap-4">
+        <% if user_signed_in? %>
+          <%= link_to "Go to Songs", songs_path,
+                      class: "rounded-full bg-cyan-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300" %>
+        <% else %>
+          <%#<%= link_to "Create account", new_user_registration_path,
+                      class: "rounded-full bg-cyan-400 px-6 py-3 text-sm font-semibold text-slate-950 transition hover:bg-cyan-300" %>
+
+          <%#<%= link_to "Sign in", new_user_session_path,
+                      class: "rounded-full border border-white/15 px-6 py-3 text-sm font-semibold text-white transition hover:border-white/30 hover:bg-white/5" %>
+        <% end %>
+      </div>
+    </section>
+
+    <section>
+      <div class="rounded-[2rem] border border-white/10 bg-white/5 p-6 shadow-2xl shadow-cyan-950/30 backdrop-blur-xl">
+        <div class="rounded-[1.5rem] border border-white/10 bg-slate-900/80 p-6">
+          <div class="mb-6 flex items-center justify-between">
+            <div>
+              <p class="text-sm text-white/50">Now playing</p>
+              <h2 class="mt-1 text-2xl font-semibold text-white">3 Bier</h2>
+            </div>
+            <div class="rounded-full bg-cyan-400/15 px-3 py-1 text-xs font-medium text-cyan-200">
+              Mehnersmoos
+            </div>
+          </div>
+
+          <div class="mb-6 h-48 rounded-[1.25rem] bg-[linear-gradient(135deg,rgba(34,211,238,0.35),rgba(99,102,241,0.28),rgba(15,23,42,0.9))]"></div>
+
+          <div class="space-y-4">
+            <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+              <span class="text-white/70">Saved songs</span>
+              <span class="text-lg font-semibold text-white">0</span>
+            </div>
+
+            <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+              <span class="text-white/70">Playlists</span>
+              <span class="text-lg font-semibold text-white">0</span>
+            </div>
+
+            <div class="flex items-center justify-between rounded-2xl border border-white/10 bg-white/5 px-4 py-3">
+              <span class="text-white/70">Recently added</span>
+              <span class="text-lg font-semibold text-white">0</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
